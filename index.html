@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zhang Giorgia - WebsiteCV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        :root {
+            --viola-principale: #8B5FBF;
+            --viola-scuro: #6A0DAD;
+            --viola-chiaro: #B19CD9;
+            --viola-pastello: #E6E6FA;
+            --testo: #333333;
+            --sfondo: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--sfondo);
+            color: var(--testo);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--viola-principale), var(--viola-scuro));
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .language-switcher {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .language-switcher:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Container principale */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        /* Grid delle Card - disposizione originale 4x2 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(139, 95, 191, 0.1);
+            border: 2px solid var(--viola-pastello);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(139, 95, 191, 0.2);
+            border-color: var(--viola-principale);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--viola-scuro);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cuore viola per interessi */
+        .interests-heart {
+            color: var(--viola-principale) !important;
+        }
+
+        /* Memoji nell'angolo */
+        .memoji-corner {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 100px;
+            height: 100px;
+            z-index: 100;
+        }
+
+        .memoji {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--viola-principale);
+            box-shadow: 0 5px 15px rgba(139, 95, 191, 0.3);
+            background: var(--viola-pastello);
+        }
+
+        /* Footer in basso */
+        footer {
+            background: linear-gradient(135deg, var(--viola-scuro), var(--viola-principale));
+            color: white;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .footer-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-item strong {
+            color: var(--viola-pastello);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--viola-scuro);
+        }
+
+        /* Contenuti */
+        h1, h2, h3 {
+            color: var(--viola-scuro);
+        }
+
+        .section-content {
+            line-height: 1.6;
+        }
+
+        .section-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section-content li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .section-content li:before {
+            content: "•";
+            color: var(--viola-principale);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+                min-height: 150px;
+            }
+            
+            header {
+                padding: 1rem;
+            }
+            
+            .memoji-corner {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                width: 80px;
+                height: 80px;
+                margin: 1rem auto;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Zhang Giorgia</div>
+        <button class="language-switcher" id="languageBtn">IT 🇮🇹</button>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 style="text-align: center; margin-bottom: 0.5rem;">Benvenuta!</h1>
+        <p style="text-align: center; color: var(--viola-principale); margin-bottom: 2rem;">Studentessa di Informatica</p>
+        
+        <!-- Grid 4x2 -->
+        <div class="grid">
+            <!-- Card 1: CV -->
+            <div class="card" onclick="openSection('cv')">
+                <div class="card-icon">📄</div>
+                <h3>CV</h3>
+                <p>Scarica il mio curriculum</p>
+            </div>
+
+            <!-- Card 2: Breve Descrizione -->
+            <div class="card" onclick="openSection('about')">
+                <div class="card-icon">✨</div>
+                <h3>Breve Descrizione</h3>
+                <p>Chi sono</p>
+            </div>
+
+            <!-- Card 3: Educazione -->
+            <div class="card" onclick="openSection('education')">
+                <div class="card-icon">🎓</div>
+                <h3>Educazione</h3>
+                <p>Il mio percorso formativo</p>
+            </div>
+
+            <!-- Card 4: Lingue -->
+            <div class="card" onclick="openSection('languages')">
+                <div class="card-icon">🌐</div>
+                <h3>Lingue</h3>
+                <p>Competenze linguistiche</p>
+            </div>
+
+            <!-- Card 5: Competenze -->
+            <div class="card" onclick="openSection('skills')">
+                <div class="card-icon">💡</div>
+                <h3>Competenze</h3>
+                <p>Skills tecniche e personali</p>
+            </div>
+
+            <!-- Card 6: Certificazioni -->
+            <div class="card" onclick="openSection('certifications')">
+                <div class="card-icon">🏆</div>
+                <h3>Certificazioni</h3>
+                <p>Certificati ottenuti</p>
+            </div>
+
+            <!-- Card 7: Progetti -->
+            <div class="card" onclick="openSection('projects')">
+                <div class="card-icon">🎮</div>
+                <h3>Progetti</h3>
+                <p>I miei lavori</p>
+            </div>
+
+            <!-- Card 8: Interessi -->
+            <div class="card" onclick="openSection('interests')">
+                <div class="card-icon interests-heart">💜</div>
+                <h3>Interessi</h3>
+                <p>Passioni e hobby</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer in basso -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-item"><strong>Email:</strong> zhanggiorgia08@gmail.com</div>
+            <div class="footer-item"><strong>Telefono:</strong> +39 327 666 6166</div>
+            <div class="footer-item"><strong>Indirizzo:</strong> Via della Resistenza 18, San Pietro di Stra 30039, Venezia</div>
+            <div class="footer-item"><strong>Instagram:</strong> luuv.gio</div>
+            <div class="footer-item"><strong>LinkedIn:</strong> www.linkedin.com/in/giorgia-zhang-2a8149388</div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Contenuti in Italiano
+        const contentIT = {
+            cv: `
+                <h2>Curriculum Vitae</h2>
+                <div class="section-content">
+                    <p>Scarica il mio CV in formato PDF:</p>
+                    <a href="italianoCV.pdf" target="_blank" style="display: inline-block; background: var(--viola-principale); color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; margin-top: 1rem;">Scarica CV Italiano</a>
+                </div>
+            `,
+            about: `
+                <h2>Breve Descrizione</h2>
+                <div class="section-content">
+                    <p>Studentessa di informatica con un forte interesse per la tecnologia, la risoluzione dei problemi e il miglioramento continuo.</p>
+                    <p>Sono una persona attenta ai dettagli e aperta al confronto, che crede profondamente nel lavoro di squadra, dove la mia flessibilità viene sempre messa alla prova con successo.</p>
+                    <p>Il mio motto è “Benedetta nel creare, ispirata a crescere”, perché non ho mai finito di imparare e sarò sempre disposta ad ampliare le mie conoscenze.</p>
+                </div>
+            `,
+            education: `
+                <h2>Educazione</h2>
+                <div class="section-content">
+
+                        <li><strong>Diploma di Scuola Superiore</strong> - Istituto Tecnico Industriale Francesco Severi (2022-2027)</li>
+                        <ul>
+							<li>Linguaggi di programmazione: Java, Python, C, HTML, CSS, JavaScript</li>
+							<li>Conoscenza generale di hardware, sistemi e reti</li>
+							<li>Progettazione di lavori basati su algortmi e strutture dati</li>
+                        </ul>
+
+                </div>
+            `,
+            languages: `
+                <h2>Lingue</h2>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Italiano:</strong> Madrelingua</li>
+                        <li><strong>Inglese:</strong> B2 - Certificazione in corso</li>
+                        <li><strong>Cinese:</strong> A2 - Base</li>
+                        <li><strong>Francese:</strong> A1 - Base</li>
+                    </ul>
+                </div>
+            `,
+            skills: `
+                <h2>Competenze Tecniche</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>HTML, CSS, Bootstrap, JavaScript</li>
+                        <li>Python, Java</li>
+                        <li>Sistemi e reti</li>
+                        <li>Algoritmi e strutture dati</li>
+                    </ul>
+                </div>
+            `,
+            certifications: `
+                <h2>Certificazioni</h2>
+                <div class="section-content">
+                    <ul>
+                         <li><strong>Certificazione Sicurezza sul lavoro</strong> Corso Online di 14 ore che spiega le basi dei protocolli di sicureza da attuare su un posto di lavoro</li>
+                         <li><strong>Cambridge English B2</strong> In corso</li>
+                    </ul>
+                </div>
+            `,
+            projects: `
+                <h2>Progetti</h2>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Informatica X Gioco</strong> Creazione di un gioco in Unity basato sugli obiettivi dell'agenda 2030</li>
+                    </ul>
+                </div>
+            `,
+            interests: `
+                <h2>Interessi</h2>
+                <div class="section-content">
+                    <ul>
+                       <li><strong>Studio di Fashion Design e Fashion Industry</strong> Passione legata all' esplorare gli aspetti creativi e culturali della moda, con un forte interesse per il design, la storia e il sistema globale della moda.</li>
+                       <li><strong>Basi del cucito</strong> Collegandomi ai miei studi di moda, ho iniziato ad apprendere le basi del cucito per poter mettere in pratica in autonomia ciò che sto imparando.</li>
+                        <li><strong>Nail art</strong> Da 4 anni ho imparato a fare le mie unghie da sola perché ero attratta da questa attività. Oggi realizzo le mie nail art e ho provato anche a lavorare sulle unghie di altre persone.</li>
+                        <li><strong>Nuoto libero</strong> Attività sportiva che mi permette di prendermi una pausa e riflettere su me stessa al fine di migliorarmi</li>
+                    </ul>
+                </div>
+            `
+        };
+
+        // Contenuti in Inglese
+        const contentEN = {
+            cv: `
+                <h2>CV</h2>
+                <div class="section-content">
+                    <p>Download my CV in PDF format:</p>
+                    <a href="EnglishCV.pdf" target="_blank" style="display: inline-block; background: var(--viola-principale); color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; margin-top: 1rem;">Download English CV</a>
+                </div>
+            `,
+            about: `
+                <h2>About Me</h2>
+                <div class="section-content">
+                    <p>Computer science student with a strong interest in technology, problem-solving and continuous improvement.</p>
+                    <p>A detail-oriented and open-minded coworker that truly believes in teamwork where adaptability is always tested successfully. The achievement of a goal in a project is what makes me highly committed to work hard and develop innovative solutions.</p>
+                    <p>My motto is "Blessed to create, inspired to grow" because I am not done learning and I will always be willing to broaden my knowledge.</p>
+                </div>
+            `,
+            education: `
+                <h2>Education</h2>
+                <div class="section-content">
+                      <li><strong>High School Diploma</strong> - ITI Francesco Severi Technical High School (2022-2027)</li>
+                        <ul>
+							<li>Programming languages: Java, Python, C, HTML, CSS, JavaScrip</li>
+							<li>General knowledge of networking, hardware, operating systems</li>
+							<li>Project works based on algorythms and data structures</li>
+                        </ul>
+                </div>
+            `,
+            languages: `
+                <h2>Languages</h2>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Italian:</strong> Native</li>
+                        <li><strong>English:</strong> B2 - Current</li>
+                        <li><strong>Chinese:</strong> A2 - Basic</li>
+                        <li><strong>French:</strong> A1 - Basic</li>
+                    </ul>
+                </div>
+            `,
+            skills: `
+                <h2>Technical Skills</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>HTML, CSS, Bootstrap, JavaScript</li>
+                        <li>Python, Java</li>
+                        <li>Networking and operating systems</li>
+                        <li>Algorythms and data structures</li>
+                    </ul>
+                </div>
+            `,
+            certifications: `
+                <h2>Certifications</h2>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Workplace Sfaety Certification</strong> A 14 hours course based on workplace safety regulations, completed with a final test.</li>
+                        <li><strong>Cambridge English B2</strong> Current</li>
+                    </ul>
+                </div>
+            `,
+            projects: `
+                <h2>Projects</h2>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Informatica X Gioco</strong> Created an educational game in Unity with a team, focused on the UN 2030 Sustainable Development Goals, within a 60-hour school-to-work training program.</li>
+                    </ul>
+                </div>
+            `,
+            interests: `
+                <h2>Interests</h2>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Studies related to Fashion Desing and Fashion Industry</strong> Passionate about exploring the creative and cultural aspects of fashion, with a strong interest in design, history, and the global fashion system. Learning about main designers' histories and trying to search about new emerging designers to find my own vision.</li>
+                        <li><strong>Basics of sewing</strong> Related to my Fashion studies, I am starting to learn some basics of sewing so I can try on my own what I am learning.</li>
+                        <li><strong>Nails art</strong> 4 years ago, I learned how to do my nails by myself because I was attracted to this activity. Nowadays, I do my own sets of nails and I also tried on other people too.</li>
+                        <li><strong>Swimming</strong> Once a week, I go swimming by myself in a local public pool. It is a moment where I can be alone and think about my life choices and be self-critical to myself so I can find new strenghts and weaknesses that I need to improve.</li>
+                    </ul>
+                </div>
+            `
+        };
+
+        let currentLanguage = 'IT';
+        const languageBtn = document.getElementById('languageBtn');
+        const modal = document.getElementById('modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'IT' ? 'EN' : 'IT';
+            languageBtn.textContent = currentLanguage === 'IT' ? 'IT 🇮🇹' : 'EN 🇬🇧';
+            
+            // Aggiorna i testi delle card
+            updateCardTexts();
+            // Aggiorna il footer
+            updateFooter();
+        }
+
+        function updateCardTexts() {
+            const cards = document.querySelectorAll('.card');
+            const texts = currentLanguage === 'IT' ? 
+                ['CV', 'Breve Descrizione', 'Educazione', 'Lingue', 'Competenze', 'Certificazioni', 'Progetti', 'Interessi'] :
+                ['CV', 'About Me', 'Education', 'Languages', 'Skills', 'Certifications', 'Projects', 'Interests'];
+            
+            const subtitles = currentLanguage === 'IT' ? 
+                ['Scarica il mio curriculum', 'Chi sono', 'Il mio percorso formativo', 'Competenze linguistiche', 'Skills tecniche', 'Certificati ottenuti', 'I miei lavori', 'Passioni e hobby'] :
+                ['Download my resume', 'Who I am', 'My educational path', 'Language skills', 'Technical skills', 'Certificates obtained', 'My works', 'Passions and hobbies'];
+            
+            cards.forEach((card, index) => {
+                card.querySelector('h3').textContent = texts[index];
+                card.querySelector('p').textContent = subtitles[index];
+            });
+
+            // Aggiorna titoli principali
+            document.querySelector('h1').textContent = currentLanguage === 'IT' ? 
+                'Benvenuta nel mio portfolio' : 'Welcome to my portfolio';
+            document.querySelector('.container p').textContent = currentLanguage === 'IT' ? 
+                'Studente di Informatica' : 'Computer Science Student';
+        }
+
+        function updateFooter() {
+            const footerItems = document.querySelectorAll('.footer-item');
+            if (currentLanguage === 'IT') {
+                footerItems[0].innerHTML = '<strong>Email:</strong> zhanggiorgia08@gmail.com';
+                footerItems[1].innerHTML = '<strong>Telefono:</strong> +39 327 666 1666';
+                footerItems[2].innerHTML = '<strong>Indirizzo:</strong> Via della Resistenza 18, San Pietro di Stra 30039, Venezia';
+                footerItems[3].innerHTML = '<strong>Instagram:</strong> luuv.gio';
+                footerItems[4].innerHTML = '<strong>LinkedIn:</strong> www.linkedin.com/in/giorgia-zhang-2a8149388';
+
+            } else {
+                footerItems[0].innerHTML = '<strong>Email:</strong> zhanggiorgia08@gmail.com';
+                footerItems[1].innerHTML = '<strong>Phone:</strong> +39 327 666 1666';
+                footerItems[2].innerHTML = '<strong>Address:</strong> Street della Resistenza 18, San Pietro di Stra 30039, Venice';
+                footerItems[3].innerHTML = '<strong>Instagram:</strong> luuv.gio';
+                footerItems[4].innerHTML = '<strong>LinkedIn:</strong> www.linkedin.com/in/giorgia-zhang-2a8149388';
+            }
+        }
+
+        function openSection(section) {
+            const content = currentLanguage === 'IT' ? contentIT[section] : contentEN[section];
+            modalContent.innerHTML = content;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Chiudi modal cliccando fuori
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        languageBtn.addEventListener('click', toggleLanguage);
+    </script>
+</body>
+</html>
